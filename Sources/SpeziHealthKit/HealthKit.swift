@@ -61,6 +61,7 @@ import SwiftUI
 ///
 /// ## See Also
 /// - <doc:ModuleConfiguration>
+@available(iOS 17, *)
 @Observable
 public final class HealthKit: Module, EnvironmentAccessible, DefaultInitializable, @unchecked Sendable {
     /// The state of the HealthKit module's initial configuration operation.
@@ -165,6 +166,7 @@ public final class HealthKit: Module, EnvironmentAccessible, DefaultInitializabl
 }
 
 
+@available(iOS 17, *)
 extension HealthKit {
     // MARK: HealthKit authorization handling
     
@@ -424,6 +426,7 @@ extension HealthKit {
 }
 
 
+@available(iOS 17, *)
 extension HealthKit {
     // MARK: HealthKit data collection
     
@@ -561,6 +564,7 @@ extension HealthKit {
 }
 
 
+@available(iOS 17, *)
 extension HealthKit.DataAccessRequirements {
     func overlaps(_ other: Self) -> Bool {
         !self.read.isDisjoint(with: other.read) || !self.write.isDisjoint(with: other.write)

@@ -20,6 +20,7 @@ extension HKBloodType {
     ]
     
     /// The blood type's title, suitable for user-visible contexts.
+    @available(iOS 16, *)
     public var displayTitle: LocalizedStringResource {
         switch self {
         case .notSet: "Not Set"

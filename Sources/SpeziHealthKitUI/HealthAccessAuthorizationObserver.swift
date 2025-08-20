@@ -11,6 +11,7 @@ import SwiftUI
 
 
 @propertyWrapper
+@available(iOS 17, *)
 struct HealthAccessAuthorizationObserver: DynamicProperty {
     @Observable
     fileprivate final class Storage: @unchecked Sendable {

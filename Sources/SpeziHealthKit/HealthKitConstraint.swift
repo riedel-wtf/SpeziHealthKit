@@ -39,6 +39,7 @@ import Spezi
 /// ### Responding to Health Store Changes
 /// - ``handleNewSamples(_:ofType:)``
 /// - ``handleDeletedObjects(_:ofType:)``
+@available(iOS 17, *)
 public protocol HealthKitConstraint: Standard {
     /// Notifies the `Standard` about the addition of a batch of HealthKit `HKSample` samples.
     /// - parameter addedSamples: The `HKSample`s that were added to the HealthKit database.

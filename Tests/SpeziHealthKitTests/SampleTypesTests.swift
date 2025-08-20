@@ -13,6 +13,7 @@ import Testing
 @Suite
 struct SampleTypesTests {
     @Test
+    @available(iOS 17, *)
     func isSampleType() {
         let quantitySample = HKQuantitySample(
             type: HKQuantityType(.activeEnergyBurned),

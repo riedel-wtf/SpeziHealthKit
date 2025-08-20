@@ -10,6 +10,7 @@ import Foundation
 import HealthKit
 
 
+@available(iOS 17, *)
 public struct SampleType<Sample: _HKSampleWithSampleType>: AnySampleType {
     public typealias Sample = Sample
     
@@ -61,6 +62,7 @@ public struct SampleType<Sample: _HKSampleWithSampleType>: AnySampleType {
 }
 
 
+@available(iOS 17, *)
 extension SampleType where Sample == HKQuantitySample {
     /// The recommended unit that should be used when displaying values of this sample type to a user.
     @inlinable public var displayUnit: HKUnit {
@@ -92,6 +94,7 @@ extension SampleType where Sample == HKQuantitySample {
 }
 
 
+@available(iOS 17, *)
 extension SampleType where Sample == HKCorrelation {
     /// The correlation's associated sample types, if known.
     @inlinable public var associatedQuantityTypes: Set<SampleType<HKQuantitySample>> {
@@ -110,6 +113,7 @@ extension SampleType where Sample == HKCorrelation {
 
 // MARK: Factory methods for commonly-used sample types
 
+@available(iOS 17, *)
 extension SampleType {
     /// Creates a new quantity sample type.
     /// Use this initializer only if the sample type you want to work with isn't already defined by SpeziHealthKit.

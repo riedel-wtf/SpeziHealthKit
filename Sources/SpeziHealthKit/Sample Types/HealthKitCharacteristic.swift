@@ -41,6 +41,7 @@ public protocol HealthKitCharacteristicProtocol<Value>: Hashable, Sendable {
 /// - ``dateOfBirthComponents``
 /// - ``fitzpatrickSkinType``
 /// - ``wheelchairUse``
+@available(iOS 16, *)
 public struct HealthKitCharacteristic<Value>: HealthKitCharacteristicProtocol, Sendable {
     public let hkType: HKCharacteristicType
     public let displayTitle: String
@@ -82,6 +83,7 @@ extension HealthKitCharacteristicProtocol {
 }
 
 
+@available(iOS 16, *)
 extension HealthKitCharacteristicProtocol where Self == HealthKitCharacteristic<HKActivityMoveMode> {
     /// The activity move mode characteristic.
     public static var activityMoveMode: HealthKitCharacteristic<HKActivityMoveMode> {
@@ -91,6 +93,7 @@ extension HealthKitCharacteristicProtocol where Self == HealthKitCharacteristic<
     }
 }
 
+@available(iOS 16, *)
 extension HealthKitCharacteristicProtocol where Self == HealthKitCharacteristic<HKBiologicalSex> {
     /// The characteristic representing the user's biological sex.
     public static var biologicalSex: HealthKitCharacteristic<HKBiologicalSex> {
@@ -100,6 +103,7 @@ extension HealthKitCharacteristicProtocol where Self == HealthKitCharacteristic<
     }
 }
 
+@available(iOS 16, *)
 extension HealthKitCharacteristicProtocol where Self == HealthKitCharacteristic<HKBloodType> {
     /// The characteristic representing the user's blood type.
     public static var bloodType: HealthKitCharacteristic<HKBloodType> {
@@ -109,6 +113,7 @@ extension HealthKitCharacteristicProtocol where Self == HealthKitCharacteristic<
     }
 }
 
+@available(iOS 16, *)
 extension HealthKitCharacteristicProtocol where Self == HealthKitCharacteristic<Date> {
     /// The characteristic representing the user's date of birth.
     ///
@@ -134,6 +139,7 @@ extension HealthKitCharacteristicProtocol where Self == HealthKitCharacteristic<
     }
 }
 
+@available(iOS 16, *)
 extension HealthKitCharacteristicProtocol where Self == HealthKitCharacteristic<DateComponents> {
     /// The characteristic representing the user's date of birth.
     ///
@@ -148,6 +154,7 @@ extension HealthKitCharacteristicProtocol where Self == HealthKitCharacteristic<
     }
 }
 
+@available(iOS 16, *)
 extension HealthKitCharacteristicProtocol where Self == HealthKitCharacteristic<HKFitzpatrickSkinType> {
     /// The characteristic representing the user's skin type.
     public static var fitzpatrickSkinType: HealthKitCharacteristic<HKFitzpatrickSkinType> {
@@ -157,6 +164,7 @@ extension HealthKitCharacteristicProtocol where Self == HealthKitCharacteristic<
     }
 }
 
+@available(iOS 16, *)
 extension HealthKitCharacteristicProtocol where Self == HealthKitCharacteristic<HKWheelchairUse> {
     /// The characteristic representing the user's wheelchair use status.
     public static var wheelchairUse: HealthKitCharacteristic<HKWheelchairUse> {

@@ -16,6 +16,7 @@ import SpeziLocalStorage
 
 
 @Observable
+@available(iOS 17, *)
 public final class BulkHealthExporter: Module, EnvironmentAccessible, @unchecked Sendable {
     @ObservationIgnored @Application(\.logger) var logger
     @ObservationIgnored @Dependency(HealthKit.self) private var healthKit
@@ -47,6 +48,7 @@ public final class BulkHealthExporter: Module, EnvironmentAccessible, @unchecked
 }
 
 
+@available(iOS 17, *)
 extension BulkHealthExporter {
     /// An error that can occur when creating or deleting a ``BulkExportSession``.
     public enum SessionError: Error {
@@ -108,6 +110,7 @@ extension BulkHealthExporter {
 }
 
 
+@available(iOS 17, *)
 extension BulkHealthExporter {
     static func localStorageKey(forSessionId id: BulkExportSessionIdentifier) -> String {
         "edu.stanford.spezi.HealthKit.BulkExport.\(id.rawValue)"

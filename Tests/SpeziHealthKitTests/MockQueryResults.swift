@@ -17,6 +17,7 @@ import XCTest
 // but since we only use it in the HealthChartTests, all of which are MainActor-constrained,
 // we should be safe here.
 @Observable
+@available(iOS 17, *)
 final class MockQueryResults: HealthKitQueryResults, @unchecked Sendable { // swiftlint:disable:this file_types_order
     typealias Sample = HKQuantitySample
     typealias Element = HKQuantitySample
@@ -45,6 +46,7 @@ final class MockQueryResults: HealthKitQueryResults, @unchecked Sendable { // sw
 }
 
 
+@available(iOS 17, *)
 struct FakeSamplesProvider<Values: IteratorProtocol<Double>, Dates: IteratorProtocol<Date>> {
     private let sampleType: SampleType<HKQuantitySample>
     private var valueProvider: Values
@@ -91,6 +93,7 @@ func makeDateProvider(
 }
 
 
+@available(iOS 17, *)
 extension HKQuantitySample {
     convenience init(type: SampleType<HKQuantitySample>, quantity: HKQuantity, date: Date) {
         self.init(type: type.hkSampleType, quantity: quantity, start: date, end: date)

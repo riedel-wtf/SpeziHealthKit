@@ -13,6 +13,7 @@ import Testing
 @Suite
 struct SampleTypesCollectionTests {
     @Test
+    @available(iOS 17, *)
     func uniqueness() {
         var sampleTypes = SampleTypesCollection()
         #expect(sampleTypes.isEmpty)
@@ -23,6 +24,7 @@ struct SampleTypesCollectionTests {
     
     
     @Test
+    @available(iOS 17, *)
     func initialization() {
         do {
             let samples1 = SampleTypesCollection([SampleType.heartRate, .stepCount, .dietaryIron] as [SampleType<HKQuantitySample>])
@@ -38,6 +40,7 @@ struct SampleTypesCollectionTests {
     
     
     @Test
+    @available(iOS 17, *)
     func properties() {
         do {
             let samples = SampleTypesCollection([SampleType.heartRate, SampleType.sleepAnalysis, SampleType.bloodPressure])
@@ -53,6 +56,7 @@ struct SampleTypesCollectionTests {
     
     
     @Test
+    @available(iOS 17, *)
     func operations() {
         var samples = SampleTypesCollection()
         #expect(samples.isEmpty)

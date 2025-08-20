@@ -15,6 +15,7 @@ import Spezi
 /// Each configuration component defines the `HKObjectType`s it needs read and/or write access to,
 /// and, as part of the ``HealthKit-swift.class`` module's initialization, is given the opportunity
 /// to perform custom configuration actions.
+@available(iOS 17, *)
 public protocol HealthKitConfigurationComponent {
     /// The HealthKit data types this component needs read and/or write access to.
     var dataAccessRequirements: HealthKit.DataAccessRequirements { get }
@@ -26,6 +27,7 @@ public protocol HealthKitConfigurationComponent {
 }
 
 
+@available(iOS 17, *)
 extension HealthKit {
     /// Defines the object and sample types the ``HealthKit-swift.class`` module requires read and/or write access to.
     public struct DataAccessRequirements: Hashable, Sendable {
@@ -92,6 +94,7 @@ extension HealthKit {
 }
 
 
+@available(iOS 17, *)
 extension HKObjectType {
     var effectiveObjectTypesForAuthentication: Set<HKObjectType> {
         if let sampleType = self.sampleType {

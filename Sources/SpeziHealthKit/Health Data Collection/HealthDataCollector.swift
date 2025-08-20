@@ -20,6 +20,7 @@ import SwiftUI
 /// using ``HealthKit-swift.class/addHealthDataCollector(_:)-1sq79`` or ``HealthKit-swift.class/addHealthDataCollector(_:)-10bp6``.
 /// The ``HealthKit-swift.class`` module will establish a strong reference to the collector,
 /// which will exist for the entire lifetime of the application.
+@available(iOS 17, *)
 public protocol HealthDataCollector: AnyObject {
     associatedtype Sample: _HKSampleWithSampleType
     
@@ -48,6 +49,7 @@ public protocol HealthDataCollector: AnyObject {
 }
 
 
+@available(iOS 17, *)
 extension HealthDataCollector {
     var typeErasedSampleType: any AnySampleType {
         sampleType

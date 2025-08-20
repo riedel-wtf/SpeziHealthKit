@@ -17,7 +17,9 @@ import SpeziLocalStorage
 // Were we not to use something like this for caching and re-using the keys, we'd need to create temporary `LocalStorageKey`s for
 // every load/store operation, which would of course work but would also defeat the whole purpose of having the `LocalStorageKey`s
 // be long-lived objects which are also used for e.g. locking / properly handling concurrent reads or writes.
+@available(iOS 17, *)
 private enum LocalStorageKeysHandling {
+    @available(iOS 17, *)
     private struct DictKey: Hashable {
         let valueType: String
         let sampleType: String
@@ -56,6 +58,7 @@ private enum LocalStorageKeysHandling {
 }
 
 
+@available(iOS 17, *)
 struct SampleTypeScopedLocalStorage<Value> {
     private let localStorage: LocalStorage
     private let makeStorageKey: @Sendable (any AnySampleType) -> LocalStorageKey<Value>

@@ -16,6 +16,7 @@ import SpeziLocalStorage
 
 /// A long-running backgrund exporting task that fetches and processes HealthKit data.
 @Observable
+@available(iOS 17, *)
 final class BulkExportSessionImpl<Processor: BatchProcessor>: Sendable, BulkExportSession {
     typealias Processor = Processor
     
@@ -114,6 +115,7 @@ final class BulkExportSessionImpl<Processor: BatchProcessor>: Sendable, BulkExpo
 }
 
 
+@available(iOS 17, *)
 extension BulkExportSessionImpl {
     @MainActor
     private func updateProgress() {
@@ -297,6 +299,7 @@ private enum QueryAndProcessError: Error, Sendable {
     }
 }
 
+@available(iOS 17, *)
 extension BulkExportSessionImpl {
     private nonisolated func queryAndProcess<Sample: _HKSampleWithSampleType>(
         sampleType: some AnySampleType<Sample>,

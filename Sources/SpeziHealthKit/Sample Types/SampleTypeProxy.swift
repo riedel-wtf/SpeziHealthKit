@@ -26,6 +26,7 @@ import HealthKit
 ///     return imp(sampleType.underlyingSampleType)
 /// }
 /// ```
+@available(iOS 17, *)
 public enum SampleTypeProxy: Hashable, Identifiable, Sendable {
     case quantity(SampleType<HKQuantitySample>)
     case correlation(SampleType<HKCorrelation>)
@@ -105,6 +106,7 @@ public enum SampleTypeProxy: Hashable, Identifiable, Sendable {
 }
 
 
+@available(iOS 17, *)
 extension SampleTypeProxy: Codable {
     /// An error that can occur when decoding a ``SampleTypeProxy``.
     public enum SampleTypeDecodingError: Error {
@@ -164,6 +166,7 @@ extension SampleTypeProxy: Codable {
 
 
 /// Compare two sample types, based on their identifiers
+@available(iOS 17, *)
 @inlinable // swiftlint:disable:next static_operator
 public func ~= (pattern: SampleType<some Any>, value: SampleTypeProxy) -> Bool {
     pattern.id == value.id

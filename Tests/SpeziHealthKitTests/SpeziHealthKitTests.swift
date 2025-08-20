@@ -24,6 +24,7 @@ struct SpeziHealthKitTests {
     }
 
     @Test("Equal Well Known Identifiers")
+    @available(iOS 17, *)
     func equalWellKnownIdentifiers() {
         #expect(HKQuantityType.allKnownQuantities.count == HKQuantityTypeIdentifier.allKnownIdentifiers.count)
         #expect(HKCorrelationType.allKnownCorrelations.count == HKCorrelationTypeIdentifier.allKnownIdentifiers.count)
@@ -36,6 +37,7 @@ struct SpeziHealthKitTests {
         QueryAnchor(HKQueryAnchor(fromValue: 5734987678924)),
         QueryAnchor()
     ])
+    @available(iOS 17, *)
     func equalQueryAnchorCoding2(_ anchor: QueryAnchor) throws {
         let encoded = try JSONEncoder().encode(anchor)
         let decoded = try JSONDecoder().decode(QueryAnchor.self, from: encoded)
@@ -43,6 +45,7 @@ struct SpeziHealthKitTests {
     }
     
     @Test
+    @available(iOS 17, *)
     func sourceFilter() throws {
         typealias Filter = HealthKit.SourceFilter
         

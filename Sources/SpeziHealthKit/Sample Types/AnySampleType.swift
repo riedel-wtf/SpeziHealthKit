@@ -24,6 +24,7 @@ import HealthKit
 /// - ``==(_:_:)-80mw5``
 /// - ``~=(_:_:)-(_,SampleType<>)``
 /// - ``~=(_:_:)-(SampleType<>,_)``
+@available(iOS 17, *)
 public protocol AnySampleType<Sample>: Hashable, Identifiable, Sendable where ID == String {
     /// The type of the sample type's underlying samples.
     ///
@@ -42,6 +43,7 @@ public protocol AnySampleType<Sample>: Hashable, Identifiable, Sendable where ID
 }
 
 
+@available(iOS 17, *)
 extension AnySampleType {
     /// The sample type's unique identifier, derived from its underlying `HKSampleType`
     @inlinable public var id: String {
@@ -59,6 +61,7 @@ extension AnySampleType {
 }
 
 
+@available(iOS 17, *)
 extension AnySampleType where Sample._SampleType: _HKSampleTypeWithIdentifierType {
     /// The sample type's strongly typed identifier.
     @inlinable public var identifier: Sample._SampleType._Identifier {
@@ -67,6 +70,7 @@ extension AnySampleType where Sample._SampleType: _HKSampleTypeWithIdentifierTyp
 }
 
 
+@available(iOS 17, *)
 extension AnySampleType {
     /// Compare two sample types, based on their identifiers
     @inlinable public static func == (lhs: Self, rhs: Self) -> Bool {
@@ -87,28 +91,32 @@ extension AnySampleType {
 // swiftlint:disable static_operator
 
 /// Compare two sample types, based on their identifiers
+@available(iOS 17, *)
 @inlinable public func == (lhs: any AnySampleType, rhs: any AnySampleType) -> Bool {
     lhs.id == rhs.id
 }
 
 /// Compare two sample types, based on their identifiers
+@available(iOS 17, *)
 @inlinable public func == (lhs: any AnySampleType, rhs: SampleType<some Any>) -> Bool {
     lhs.id == rhs.id
 }
 
 /// Compare two sample types, based on their identifiers
+@available(iOS 17, *)
 @inlinable public func == (lhs: SampleType<some Any>, rhs: any AnySampleType) -> Bool {
     lhs.id == rhs.id
 }
 
 /// Compare two sample types, based on their identifiers
+@available(iOS 17, *)
 @inlinable public func ~= (lhs: any AnySampleType, rhs: SampleType<some Any>) -> Bool {
     lhs.id == rhs.id
 }
 
 // swiftlint:enable static_operator
 
-
+@available(iOS 17, *)
 extension AnySampleType {
     /// The sample types which should be used when requesting read/write authorization for this sample type with HealthKit.
     ///
@@ -130,6 +138,7 @@ extension AnySampleType {
 }
 
 
+@available(iOS 17, *)
 extension HKObjectType {
     /// The corresponding ``SampleType``, if possible.
     public var sampleType: (any AnySampleType)? {
@@ -174,6 +183,7 @@ extension HKObjectType {
 }
 
 
+@available(iOS 17, *)
 func collectAllUnderyingEffectiveSampleTypes<each S>(
     _ seq: repeat each S
 ) -> Set<HKSampleType> where repeat (each S): Sequence, repeat (each S).Element: AnySampleType {

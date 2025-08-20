@@ -19,6 +19,7 @@ import Testing
 @Suite
 struct BulkExporterAPITests {
     @Test
+    @available(iOS 17, *)
     func sessionStartDate() async throws {
         // we need to pass in the module, but for the input we're specifying it won't be accessed.
         let module = HealthKit()
@@ -59,6 +60,7 @@ struct BulkExporterAPITests {
     
     
     @Test
+    @available(iOS 17, *)
     func sessionMgmt() async throws {
         let module = BulkHealthExporter()
         await withDependencyResolution(standard: TestStandard()) {
@@ -85,6 +87,7 @@ struct BulkExporterAPITests {
     
     
     @Test
+    @available(iOS 17, *)
     func exportBatchTimeRanges() async throws { // swiftlint:disable:this function_body_length
         let cal = Calendar.current
         let healthKit = HealthKit()
@@ -160,6 +163,7 @@ struct BulkExporterAPITests {
 }
 
 
+@available(iOS 17, *)
 private actor TestStandard: Standard, HealthKitConstraint {
     func handleNewSamples<Sample>(_ addedSamples: some Collection<Sample>, ofType sampleType: SampleType<Sample>) {
         // ...

@@ -12,6 +12,7 @@ import Spezi
 import SpeziTesting
 import Testing
 
+@available(iOS 17, *)
 private actor TestStandard: Standard, HealthKitConstraint {
     func handleNewSamples<Sample>(
         _ addedSamples: some Collection<Sample>,
@@ -25,6 +26,7 @@ private actor TestStandard: Standard, HealthKitConstraint {
 
 extension SpeziHealthKitTests {
     @Test("Collect Samples Registration Deduplication")
+    @available(iOS 17, *)
     func collectSamplesRegistrationDeduplication() async throws {
         let healthKit = HealthKit {
             CollectSample(.stepCount, continueInBackground: false)

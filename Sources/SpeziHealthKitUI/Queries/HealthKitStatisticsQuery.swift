@@ -44,6 +44,7 @@ import SwiftUI
 ///     Instead, these samples will only show up when the view appears the next time.
 ///     If this is a likely scenario for your app, use a ``HealthKitQuery`` without a `SourceFilter` and then perform manual filtering on the resulting samples.
 @propertyWrapper @MainActor
+@available(iOS 17, *)
 public struct HealthKitStatisticsQuery: DynamicProperty { // swiftlint:disable:this file_types_order
     public enum CumulativeAggregationOption: Hashable {
         case sum
@@ -145,6 +146,7 @@ public struct HealthKitStatisticsQuery: DynamicProperty { // swiftlint:disable:t
 }
 
 
+@available(iOS 17, *)
 extension HealthKitStatisticsQuery { // swiftlint:disable:this file_types_order
     /// Create a new statistics query.
     public init(
@@ -192,6 +194,7 @@ extension HealthKitStatisticsQuery { // swiftlint:disable:this file_types_order
 ///
 /// - Note: [Explain that the class is externally-immutable, but internally-mutable, bc of the StateObject usage!]
 @Observable
+@available(iOS 17, *)
 public final class StatisticsQueryResults: @unchecked Sendable {
     public enum QueryError: Error {
         /// A `Predicate<HKQuantitySample>` provided to an initializer could not be converted into an equivalent `NSPredicate`.
@@ -306,6 +309,7 @@ public final class StatisticsQueryResults: @unchecked Sendable {
 }
 
 
+@available(iOS 17, *)
 extension StatisticsQueryResults: HealthKitQueryResults {
     public typealias Index = Int
     public typealias Element = HKStatistics

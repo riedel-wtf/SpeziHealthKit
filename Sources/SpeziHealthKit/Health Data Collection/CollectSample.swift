@@ -27,6 +27,7 @@ import Spezi
 /// Your app can specify an `NSPredicate` to filter which samples should be collected.
 /// For example, you could use this to limit your app's collection to only those samples whose values fall into a certain range,
 /// or only those with a specific metadata key present.
+@available(iOS 17, *)
 public struct CollectSample<Sample: _HKSampleWithSampleType>: HealthKitConfigurationComponent {
     /// The time range for which new and deleted HealthKit samples should be collected.
     public enum TimeRange {

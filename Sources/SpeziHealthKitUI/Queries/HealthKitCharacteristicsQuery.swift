@@ -34,6 +34,7 @@ import SwiftUI
 /// ```
 @propertyWrapper
 @MainActor
+@available(iOS 17, *)
 public struct HealthKitCharacteristicQuery<Characteristic: HealthKitCharacteristicProtocol>: DynamicProperty {
     @Observable
     @MainActor

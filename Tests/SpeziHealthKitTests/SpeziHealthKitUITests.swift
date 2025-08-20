@@ -20,6 +20,7 @@ struct SpeziHealthKitUITests {
 #if os(iOS)
     @MainActor
     @Test("Simple HealthChart View Snapshot")
+    @available(iOS 17, *)
     func simpleHealthChartViewSnapshot() throws {
         var heartRateSamplesProvider = FakeSamplesProvider(
             sampleType: .heartRate,
@@ -49,6 +50,7 @@ struct SpeziHealthKitUITests {
     
     @MainActor
     @Test("Multi Entry HealthChart View Snapshot")
+    @available(iOS 17, *)
     func multiEntryHealthChartViewSnapshot() throws {
         var heartRateSamplesProvider = FakeSamplesProvider(
             sampleType: .heartRate,
@@ -96,6 +98,7 @@ struct SpeziHealthKitUITests {
     
     @MainActor
     @Test("Empty HealthChart No Entries Snapshot")
+    @available(iOS 17, *)
     func emptyHealthChartNoEntriesSnapshot() {
         let healthChart = HealthChart {
             // nothing in here
@@ -108,6 +111,7 @@ struct SpeziHealthKitUITests {
     
     @MainActor
     @Test("Empty HealthChart Entries But No Data Snapshot")
+    @available(iOS 17, *)
     func emptyHealthChartEntriesButNoDataSnapshot() throws {
         let data = MockQueryResults(sampleType: .heartRate, timeRange: .currentWeek, samples: [])
         let healthChart = HealthChart {
@@ -122,6 +126,7 @@ struct SpeziHealthKitUITests {
     
     @MainActor
     @Test("Conditional HealthChart Content Snapshot")
+    @available(iOS 17, *)
     func conditionalHealthChartContentSnapshot() throws {
         var heartRateSamplesProvider = FakeSamplesProvider(
             sampleType: .heartRate,

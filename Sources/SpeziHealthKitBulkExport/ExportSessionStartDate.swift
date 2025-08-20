@@ -54,6 +54,7 @@ extension ExportSessionStartDate {
 }
 
 
+@available(iOS 17, *)
 extension ExportSessionStartDate {
     func startDate(for sampleType: SampleType<some Any>, in healthKit: HealthKit, relativeTo endDate: Date) async -> Date? {
         switch self {

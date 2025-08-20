@@ -13,6 +13,7 @@ import Testing
 @Suite
 struct SampleTypeProxyTests {
     @Test
+    @available(iOS 17, *)
     func coding() throws {
         let sampleTypes: [any AnySampleType] = [
             SampleType.stepCount, SampleType.heartRate, SampleType.height, SampleType.walkingStepLength,

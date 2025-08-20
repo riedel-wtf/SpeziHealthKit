@@ -12,6 +12,7 @@ import HealthKit
 
 
 /// Associates a `HKSample` subclass with its corresponding `HKSampleType` subclass.
+@available(iOS 17, *)
 public protocol _HKSampleWithSampleType: HKSample {
     associatedtype _SampleType: HKSampleType
     /// The `HKSample` subclass HealthKit will return when fetching samples of this type.
@@ -22,7 +23,7 @@ public protocol _HKSampleWithSampleType: HKSample {
     static func _makeSamplePredicateInternal(type sampleType: _SampleType, filter filterPredicate: NSPredicate?) -> HKSamplePredicate<_QueryResult>
 }
 
-
+@available(iOS 17, *)
 extension _HKSampleWithSampleType {
     /// Checks whether the sample is of the specified ``SampleType``.
     @inlinable public func `is`(_ sampleType: SampleType<some Any>) -> Bool {
@@ -31,6 +32,7 @@ extension _HKSampleWithSampleType {
 }
 
 
+@available(iOS 15.4, *)
 extension HKQuantitySample: _HKSampleWithSampleType {
     public typealias _SampleType = HKQuantityType
     
@@ -42,6 +44,7 @@ extension HKQuantitySample: _HKSampleWithSampleType {
     }
 }
 
+@available(iOS 15.4, *)
 extension HKCorrelation: _HKSampleWithSampleType {
     public typealias _SampleType = HKCorrelationType
     
@@ -53,6 +56,7 @@ extension HKCorrelation: _HKSampleWithSampleType {
     }
 }
 
+@available(iOS 15.4, *)
 extension HKCategorySample: _HKSampleWithSampleType {
     public typealias _SampleType = HKCategoryType
     
@@ -64,6 +68,7 @@ extension HKCategorySample: _HKSampleWithSampleType {
     }
 }
 
+@available(iOS 15.4, *)
 extension HKElectrocardiogram: _HKSampleWithSampleType {
     public typealias _SampleType = HKElectrocardiogramType
     
@@ -75,6 +80,7 @@ extension HKElectrocardiogram: _HKSampleWithSampleType {
     }
 }
 
+@available(iOS 15.4, *)
 extension HKAudiogramSample: _HKSampleWithSampleType {
     public typealias _SampleType = HKAudiogramSampleType
     
@@ -86,6 +92,7 @@ extension HKAudiogramSample: _HKSampleWithSampleType {
     }
 }
 
+@available(iOS 15.4, *)
 extension HKWorkout: _HKSampleWithSampleType {
     public typealias _SampleType = HKWorkoutType
     
@@ -98,6 +105,7 @@ extension HKWorkout: _HKSampleWithSampleType {
 }
 
 @available(watchOS, unavailable)
+@available(iOS 15.4, *)
 extension HKClinicalRecord: _HKSampleWithSampleType {
     public typealias _SampleType = HKClinicalType
     
@@ -109,6 +117,7 @@ extension HKClinicalRecord: _HKSampleWithSampleType {
     }
 }
 
+@available(iOS 16.0, *)
 extension HKVisionPrescription: _HKSampleWithSampleType {
     public typealias _SampleType = HKPrescriptionType
     
@@ -132,6 +141,7 @@ extension HKStateOfMind: _HKSampleWithSampleType {
     }
 }
 
+@available(iOS 15.4, *)
 extension HKHeartbeatSeriesSample: _HKSampleWithSampleType {
     public typealias _SampleType = HKSeriesType
     
@@ -143,6 +153,7 @@ extension HKHeartbeatSeriesSample: _HKSampleWithSampleType {
     }
 }
 
+@available(iOS 15.4, *)
 extension HKWorkoutRoute: _HKSampleWithSampleType {
     public typealias _SampleType = HKSeriesType
     

@@ -32,6 +32,7 @@ extension HKHealthStore {
     private static nonisolated(unsafe) var activeObservations: [HKObjectType: Int] = [:]
     
     @MainActor @discardableResult
+    @available(iOS 17, *)
     func startBackgroundDelivery(
         for sampleTypes: Set<HKSampleType>,
         withPredicate predicate: NSPredicate? = nil,

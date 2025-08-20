@@ -12,6 +12,7 @@ import Spezi
 import SwiftUI
 
 
+@available(iOS 17, *)
 final class HealthKitSampleCollector<Sample: _HKSampleWithSampleType>: HealthDataCollector {
     /// How this ``HealthKitSampleCollector`` was created, i.e. what it was created for.
     ///

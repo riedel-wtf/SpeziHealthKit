@@ -16,7 +16,7 @@ let package = Package(
     name: "SpeziHealthKit",
     defaultLocalization: "en",
     platforms: [
-        .iOS(.v17),
+        .iOS(.v15),
         .macOS(.v14),
         .watchOS(.v10),
         .visionOS(.v1)
@@ -27,9 +27,9 @@ let package = Package(
         .library(name: "SpeziHealthKitUI", targets: ["SpeziHealthKitUI"])
     ],
     dependencies: [
-        .package(url: "https://github.com/StanfordSpezi/Spezi.git", from: "1.8.2"),
-        .package(url: "https://github.com/StanfordSpezi/SpeziFoundation.git", from: "2.2.0"),
-        .package(url: "https://github.com/StanfordSpezi/SpeziStorage.git", from: "2.1.1"),
+        .package(url: "https://github.com/riedel-wtf/Spezi.git", branch: "ios-15-deployment"),
+        .package(url: "https://github.com/riedel-wtf/SpeziFoundation.git", branch: "ios-15-deployment"),
+        .package(url: "https://github.com/riedel-wtf/SpeziStorage.git", branch: "ios-15-deployment"),
         .package(url: "https://github.com/apple/swift-algorithms.git", from: "1.2.1"),
         .package(url: "https://github.com/pointfreeco/swift-snapshot-testing.git", from: "1.17.7")
     ] + swiftLintPackage(),
